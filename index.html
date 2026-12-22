@@ -2,135 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manish Chander</title>
 <meta name="description" content="Manish Chander. Chemical engineering student at UT Austin building hardware for semiconductor packaging and thermal management.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --canvas: #040506; --card: #07080a; --recessed: #111214; --graphite: #1b1c1e;
-    --border: #363739; --slate: #2f3031;
-    --white: #ffffff; --ash: #9c9c9d; --smoke: #6a6b6c; --mist: #e6e6e6; --iron: #454647;
-    --coral: #ff6363; --ember: #452324;
-    --key: rgba(255,255,255,0.05) 0 1px 0 0 inset, rgba(255,255,255,0.12) 0 0 0 1px, rgba(0,0,0,0.2) 0 -1px 0 0 inset;
-    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    --mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --page: #efefef; --white: #ffffff; --ink: #212121; --muted: #5f5f5f; --line: #d6d6d6; --black: #000000;
+    --head: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --body: "Roboto", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--canvas); }
-  body {
-    background: var(--canvas); color: var(--white);
-    font-family: var(--sans); font-size: 16px; line-height: 1.6;
-    font-feature-settings: "calt", "kern", "liga", "ss03";
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  .mono { font-family: var(--mono); }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: var(--page); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a:focus-visible { outline: 3px solid #4a90d9; outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-  /* Glass nav */
-  nav { position: sticky; top: 16px; z-index: 10; padding: 0 16px; }
-  nav .wrap {
-    display: flex; justify-content: space-between; align-items: center; height: 52px; max-width: 1072px;
-    border: 1px solid var(--border); border-radius: 12px; padding: 0 16px;
-    background: rgba(7,8,10,0.6); backdrop-filter: blur(48px); -webkit-backdrop-filter: blur(48px);
+  nav { position: sticky; top: 0; z-index: 10; background: var(--black); color: var(--white); }
+  nav .wrap { max-width: none; display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; min-height: 64px; }
+  nav .name { font-family: var(--head); font-size: 20px; text-decoration: none; white-space: nowrap; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-family: var(--head); font-size: 14px; }
+  nav ul a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav ul a:hover { border-bottom-color: var(--white); }
+
+  .banner {
+    min-height: 460px; display: grid; place-items: center; text-align: center; padding: 72px 24px; color: var(--white);
+    background: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), #222 url("img/banner.jpg") center 45% / cover;
   }
-  nav .name { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; text-decoration: none; }
-  nav .name::before { content: ""; width: 10px; height: 10px; background: var(--coral); transform: rotate(45deg); border-radius: 2px; }
-  nav ul { display: flex; gap: 24px; list-style: none; font-size: 13px; }
-  nav ul a { text-decoration: none; color: var(--ash); transition: color .15s; }
-  nav ul a:hover { color: var(--white); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(36px, 5.6vw, 66px); line-height: 1.12; max-width: 17ch; }
 
-  /* Hero */
-  .hero { position: relative; padding: 112px 0 96px; isolation: isolate; }
-  .hero::before {
-    content: ""; position: absolute; inset: -120px 0 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(60% 55% at 78% 20%, rgba(4,63,150,0.55), rgba(6,18,37,0.18) 60%, transparent 75%),
-      radial-gradient(30% 30% at 62% 38%, rgba(255,99,99,0.28), transparent 70%);
-    filter: blur(24px);
-  }
-  .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
-  .headshot { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; box-shadow: var(--key), rgba(0,0,0,0.4) 0 30px 50px 0; }
-  .tag { font-size: 11px; color: var(--ash); letter-spacing: 0.073em; text-transform: uppercase; margin-bottom: 24px; }
-  h1 { font-size: clamp(40px, 5.6vw, 64px); line-height: 1.1; letter-spacing: 0.004em; font-weight: 500; max-width: 15ch; }
-  .lede { font-size: 18px; color: var(--ash); max-width: 56ch; margin-top: 24px; line-height: 1.55; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
-    background: var(--mist); color: var(--iron); text-decoration: none; font-size: 14px; font-weight: 500;
-    box-shadow: rgba(0,0,0,0.03) 0 7px 3px 0, rgba(0,0,0,0.25) 0 4px 4px 0; transition: background .15s;
-  }
-  .btn:hover { background: var(--white); }
+  .intro { padding: 64px 0 72px; text-align: center; }
+  .headshot { display: block; width: 280px; height: auto; margin: 0 auto 32px; }
+  .tag { font-family: var(--head); font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+  .lede { font-size: 20px; max-width: 60ch; margin: 0 auto; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .btn { background: var(--white); color: var(--ink); border: 1px solid var(--line); padding: 11px 22px; font-family: var(--head); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: var(--black); border-color: var(--black); color: var(--white); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .stats b { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+  .stats span { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 16px; background: var(--card); box-shadow: var(--key); margin-top: 72px; }
-  .stats div { padding: 24px; border-right: 1px solid var(--graphite); }
-  .stats div:last-child { border-right: 0; }
-  .stats b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
-  .stats span { font-size: 13px; color: var(--smoke); line-height: 1.5; display: block; }
+  section { padding: 72px 0; }
+  section:nth-of-type(odd) { background: var(--white); }
+  h2 { font-size: clamp(30px, 4vw, 42px); text-align: center; margin-bottom: 48px; }
+  h3 { font-size: 25px; margin-bottom: 14px; }
+  .meta { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
 
-  /* Sections */
-  section { padding: 96px 0; border-top: 1px solid var(--graphite); }
-  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
-  .section-head .num { font-size: 12px; color: var(--smoke); }
-  h2 { font-size: 32px; letter-spacing: 0; font-weight: 500; line-height: 1.15; }
+  .project { display: grid; grid-template-columns: 0.8fr 1fr; gap: 44px; align-items: start; }
+  .project + .project, .gallery + .project { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
+  .project p { margin-bottom: 14px; }
+  .project .meta { margin-bottom: 8px; }
+  .media img { display: block; width: 100%; height: auto; }
+  .media-stack { display: grid; gap: 24px; }
+  .project dl { margin-top: 20px; }
+  .project dt { font-family: var(--head); font-size: 15px; font-weight: 600; }
+  .project dd { margin-bottom: 14px; }
+  .chips { font-size: 14px; color: var(--muted); }
+  .chip + .chip::before { content: ", "; }
+  figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); padding-top: 8px; }
+  figcaption b { display: block; font-family: var(--head); font-weight: 600; color: var(--ink); }
+  .gallery-head { font-family: var(--head); font-size: 20px; font-weight: 600; line-height: 1.3; margin: 56px 0 20px; text-align: center; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #111; }
 
-  /* Projects */
-  .project { display: grid; grid-template-columns: 0.8fr 1fr; align-items: start; gap: 48px; padding: 40px 0; }
-  .media { aspect-ratio: 3 / 4; border-radius: 16px; background: var(--card); overflow: hidden; box-shadow: var(--key); }
-  .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .meta { font-size: 12px; color: var(--smoke); margin-bottom: 12px; letter-spacing: 0.017em; }
-  h3 { font-size: 24px; font-weight: 500; line-height: 1.25; margin-bottom: 16px; }
-  .project p { color: var(--ash); margin-bottom: 16px; }
-  .project dl { display: grid; grid-template-columns: 96px 1fr; gap: 10px 16px; font-size: 15px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--graphite); }
-  .project dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; color: var(--smoke); padding-top: 4px; }
-  .project dd { color: var(--ash); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
-  .chip { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--graphite); color: var(--white); }
+  .lead-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
+  .org-logo { display: block; width: 128px; height: 128px; margin-bottom: 20px; }
+  .lead-card h3 { margin-bottom: 6px; }
+  .lead-card ul { padding-left: 20px; }
+  .lead-card li { padding: 6px 0; }
+  .small-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
+  .card h3 { font-size: 20px; }
 
-  .small-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .card { border-radius: 16px; background: var(--card); padding: 24px; box-shadow: var(--key); }
-  .card h3 { font-size: 20px; margin-bottom: 8px; }
-  .card p { color: var(--ash); font-size: 15px; }
-
-  .lead-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; border-radius: 20px; padding: 40px; background: linear-gradient(135deg, var(--ember), var(--card) 70%); box-shadow: var(--key); }
-  .lead-card h3 { font-size: 28px; margin-bottom: 6px; }
-  .lead-card .org { color: var(--ash); }
-  .lead-card ul { list-style: none; }
-  .lead-card li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: var(--mist); }
-  .lead-card li:last-child { border-bottom: 0; }
-  .org-logo { width: 88px; height: 88px; display: block; margin-bottom: 20px; border-radius: 50%; box-shadow: rgba(255,255,255,0.12) 0 0 0 1px; }
-
-  .media-stack { display: grid; gap: 16px; }
-  .media.natural { aspect-ratio: auto; }
-  .media.natural img { height: auto; }
-  figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--smoke); padding: 10px 14px; background: var(--card); border-top: 1px solid var(--graphite); line-height: 1.5; }
-  .gallery-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.073em; margin: 8px 0 16px; }
-  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; padding-bottom: 24px; }
-  .gallery figure { grid-column: span 6; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: var(--key); }
-  .gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: var(--canvas); display: block; }
-  .gallery figcaption b { display: block; color: var(--white); font-weight: 500; }
-
-  footer { padding: 40px 0 56px; border-top: 1px solid var(--graphite); text-align: center; font-family: var(--mono); font-size: 12px; color: var(--smoke); }
-  footer a { text-decoration: none; } footer a:hover { color: var(--white); }
+  footer { background: var(--black); color: var(--white); text-align: center; padding: 48px 0; }
+  footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-family: var(--head); font-size: 16px; }
+  footer a { text-underline-offset: 4px; }
 
   @media (max-width: 760px) {
-    nav { top: 8px; padding: 0 8px; }
-    nav ul { display: none; }
-    .hero { padding: 56px 0 56px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    .headshot { width: 168px; order: -1; }
-    .stats { grid-template-columns: 1fr; margin-top: 48px; }
-    .stats div { border-right: 0; border-bottom: 1px solid var(--graphite); }
-    .stats div:last-child { border-bottom: 0; }
-    .project, .small-grid { grid-template-columns: 1fr; }
-    .project { gap: 24px; }
-    section { padding: 64px 0; }
-    .lead-card { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
-    .gallery figure { grid-column: span 12; }
+    html { scroll-padding-top: 100px; }
+    nav .wrap { flex-direction: column; justify-content: center; padding: 12px 16px; }
+    nav ul { gap: 18px; font-size: 13px; }
+    .banner { min-height: 340px; padding: 56px 20px; }
+    .intro { padding: 48px 0; }
+    .headshot { width: 220px; }
+    .lede { font-size: 18px; }
+    section { padding: 56px 0; }
+    .stats, .project, .gallery, .lead-card, .small-grid { grid-template-columns: 1fr; }
+    .stats { gap: 24px; }
+    .project, .lead-card, .small-grid { gap: 28px; }
   }
 </style>
 </head>
@@ -139,7 +101,7 @@
 <nav>
   <div class="wrap">
     <a class="name" href="#top">Manish Chander</a>
-    <ul class="mono">
+    <ul>
       <li><a href="#work">Work</a></li>
       <li><a href="#leadership">Leadership</a></li>
       <li><a href="#training">Training</a></li>
@@ -148,20 +110,19 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="banner" id="top">
+  <h1>I build hardware for chip packaging and cooling.</h1>
+</header>
+
+<div class="intro">
   <div class="wrap">
-    <div class="hero-grid">
-    <div>
-    <p class="tag mono">Chemical Engineering · UT Austin · Class of 2029</p>
-    <h1>I build hardware for chip packaging and cooling.</h1>
+    <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
+    <p class="tag">Chemical Engineering · UT Austin · Class of 2029</p>
     <p class="lede">Chemical engineering student with a minor in Semiconductor Science and Engineering. I'm looking for Summer 2027 internships in semiconductor packaging, process engineering, and thermal hardware.</p>
     <div class="links">
       <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
       <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
       <a class="btn" href="resume.pdf">Resume</a>
-    </div>
-    </div>
-    <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
     </div>
     <div class="stats">
       <div><b>Nanoscale Design &amp; Manufacturing Lab</b><span>Researcher in additive manufacturing of microelectronics</span></div>
@@ -169,49 +130,49 @@
       <div><b>B.S. ChemE, Minor in Semiconductor Sci. &amp; Eng.</b><span>Heterogeneous Integration Track · GPA 3.9/4.0</span></div>
     </div>
   </div>
-</header>
+</div>
 
 <section id="work">
   <div class="wrap">
-    <div class="section-head"><span class="num mono">01</span><h2>Selected work</h2></div>
+    <h2>Selected work</h2>
     <article class="project">
-      <figure class="media"><img src="img/dlp-printer.jpg" alt="Custom DLP printer frame with projector, motion stages, and build platform" loading="lazy"></figure>
+      <figure class="media"><img src="img/dlp-printer.jpg?v=3" alt="Optical engine and motion stages of the custom DLP printer"></figure>
       <div>
-        <p class="meta mono">Jan 2026 to present · Nanoscale Design &amp; Manufacturing Lab</p>
+        <p class="meta">Jan 2026 to present · Nanoscale Design &amp; Manufacturing Lab</p>
         <h3>Custom DLP printer for printing chip interconnects</h3>
         <p>Advanced packaging needs fine metal wiring (redistribution layers) between chips. I'm building a digital light processing printer from scratch to print those structures with conductive resins.</p>
         <dl>
-          <dt class="mono">BUILT</dt><dd>Designed the printer in SolidWorks, machined parts in-house, measured flatness with a CMM, and wrote tip/tilt correction code to level the build platform.</dd>
-          <dt class="mono">MATERIALS</dt><dd>Worked on silver/acrylate photopolymer resins for printing interconnects.</dd>
-          <dt class="mono">MODELING</dt><dd>Modeled the light-curing chemistry and trained a PyTorch model that predicts print resolution from exposure dose, development time, and composition, then used it to find recipes with fewer defects.</dd>
+          <dt>Built</dt><dd>Designed the printer in SolidWorks, machined parts in-house, measured flatness with a CMM, and wrote tip/tilt correction code to level the build platform.</dd>
+          <dt>Materials</dt><dd>Worked on silver/acrylate photopolymer resins for printing interconnects.</dd>
+          <dt>Modeling</dt><dd>Modeled the light-curing chemistry and trained a PyTorch model that predicts print resolution from exposure dose, development time, and composition, then used it to find recipes with fewer defects.</dd>
         </dl>
-        <div class="chips mono"><span class="chip">SolidWorks</span><span class="chip">Machining</span><span class="chip">CMM metrology</span><span class="chip">Python / PyTorch</span></div>
+        <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Machining</span><span class="chip">CMM metrology</span><span class="chip">Python / PyTorch</span></div>
       </div>
     </article>
-    <p class="meta mono gallery-head">Printed results</p>
+    <p class="meta gallery-head">Printed results</p>
     <div class="gallery">
-      <figure><img src="img/dlp-lines.jpg?v=2" alt="Printed lines and gaps at the 10 µm scale" loading="lazy"><figcaption class="mono"><b>Fine lines</b> Printed lines and gaps at the 10 µm scale</figcaption></figure>
-      <figure><img src="img/dlp-profile.jpg" alt="Height map of a printed pad and trace" loading="lazy"><figcaption class="mono"><b>3D surface scan</b> Height map of a printed pad and trace</figcaption></figure>
-      <figure><img src="img/dlp-annealed.jpg?v=2" alt="Circuit pattern after silver curing and annealing" loading="lazy"><figcaption class="mono"><b>Printed circuit</b> Circuit pattern after silver curing and annealing</figcaption></figure>
-      <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Longhorn logo printed at sub-millimeter scale" loading="lazy"><figcaption class="mono"><b>Fine features</b> Longhorn logo printed at sub-millimeter scale</figcaption></figure>
+      <figure><img src="img/dlp-lines.jpg?v=2" alt="Printed lines and gaps at the 10 µm scale" loading="lazy"><figcaption><b>Fine lines</b> Printed lines and gaps at the 10 µm scale</figcaption></figure>
+      <figure><img src="img/dlp-profile.jpg" alt="Height map of a printed pad and trace" loading="lazy"><figcaption><b>3D surface scan</b> Height map of a printed pad and trace</figcaption></figure>
+      <figure><img src="img/dlp-annealed.jpg?v=2" alt="Circuit pattern after silver curing and annealing" loading="lazy"><figcaption><b>Printed circuit</b> Circuit pattern after silver curing and annealing</figcaption></figure>
+      <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Longhorn logo printed at sub-millimeter scale" loading="lazy"><figcaption><b>Fine features</b> Longhorn logo printed at sub-millimeter scale</figcaption></figure>
     </div>
 
     <article class="project">
       <div class="media-stack">
-        <figure class="media natural"><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype: Peltier modules on the lid of an insulated liquid reservoir" loading="lazy"><figcaption class="mono">The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
-        <figure class="media natural"><img src="img/templates-concept.jpg" alt="A student's hand-drawn concept for Templates, plates that keep food hot or cold" loading="lazy"><figcaption class="mono">The original concept, drawn by a K-8 student</figcaption></figure>
+        <figure class="media natural"><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype: Peltier modules on the lid of an insulated liquid reservoir" loading="lazy"><figcaption>The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
+        <figure class="media natural"><img src="img/templates-concept.jpg" alt="A student's hand-drawn concept for Templates, plates that keep food hot or cold" loading="lazy"><figcaption>The original concept, drawn by a K-8 student</figcaption></figure>
       </div>
       <div>
-        <p class="meta mono">Sep 2025 to present · TMSE · UT Girl Day</p>
+        <p class="meta">Sep 2025 to present · TMSE · UT Girl Day</p>
         <h3>Templates: turning a kid's invention into a real hot/cold plate</h3>
         <p>Women in STEM runs a competition where K-8 girls across Texas invent contraptions on paper. Our TMSE team takes those designs, builds working versions, and showcases them at UT Girl Day.</p>
         <p>One student drew "Templates," plates that keep your food either hot or cold. I was the thermal hardware engineer turning that drawing into a working device.</p>
         <dl>
-          <dt class="mono">BUILT</dt><dd>Two plates driven by independent Peltier modules, separated by an insulating barrier, so one side runs hot while the other runs cold.</dd>
-          <dt class="mono">COOLING</dt><dd>Added heat sinks and a recirculating liquid-cooling loop to pull heat away faster and keep temperature even across each plate.</dd>
-          <dt class="mono">RESULT</dt><dd>Stable, well-separated hot and cold zones on one platform.</dd>
+          <dt>Built</dt><dd>Two plates driven by independent Peltier modules, separated by an insulating barrier, so one side runs hot while the other runs cold.</dd>
+          <dt>Cooling</dt><dd>Added heat sinks and a recirculating liquid-cooling loop to pull heat away faster and keep temperature even across each plate.</dd>
+          <dt>Result</dt><dd>Stable, well-separated hot and cold zones on one platform.</dd>
         </dl>
-        <div class="chips mono"><span class="chip">Thermal design</span><span class="chip">Peltier control</span><span class="chip">Liquid cooling</span></div>
+        <div class="chips"><span class="chip">Thermal design</span><span class="chip">Peltier control</span><span class="chip">Liquid cooling</span></div>
       </div>
     </article>
   </div>
@@ -219,11 +180,11 @@
 
 <section id="leadership">
   <div class="wrap">
-    <div class="section-head"><span class="num mono">02</span><h2>Leadership</h2></div>
+    <h2>Leadership</h2>
     <div class="lead-card">
       <div>
         <img class="org-logo" src="img/tmse-logo.png" alt="Texas Materials Scientists and Engineers logo" width="96" height="96">
-        <p class="meta mono">Aug 2026 to present</p>
+        <p class="meta">Aug 2026 to present</p>
         <h3>Professional Development Chair</h3>
         <p class="org">Texas Materials Scientists &amp; Engineers (TMSE), UT Austin</p>
       </div>
@@ -238,15 +199,15 @@
 
 <section id="training">
   <div class="wrap">
-    <div class="section-head"><span class="num mono">03</span><h2>Training &amp; coursework</h2></div>
+    <h2>Training &amp; coursework</h2>
     <div class="small-grid">
       <div class="card">
-        <p class="meta mono">Aug 2026 to May 2027</p>
+        <p class="meta">Aug 2026 to May 2027</p>
         <h3>U-STARS semiconductor manufacturing program</h3>
         <p>Run by the Texas Institute of Electronics. Technical and hands-on cleanroom training covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
       </div>
       <div class="card">
-        <p class="meta mono">Spring 2027</p>
+        <p class="meta">Spring 2027</p>
         <h3>Upcoming coursework</h3>
         <p>Advanced Packaging, Micro &amp; Nanofabrication, Thermal Management for Microelectronics, Transport Phenomena, and Applied Statistics.</p>
       </div>
@@ -254,7 +215,11 @@
   </div>
 </section>
 
-<footer><div class="wrap">Manish Chander &nbsp;|&nbsp; <a href="mailto:manish.n.chander@gmail.com">Email</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/manishchander">LinkedIn</a> &nbsp;|&nbsp; <a href="resume.pdf">Resume</a></div></footer>
+<footer id="contact"><div class="wrap"><ul>
+  <li><a href="mailto:manish.n.chander@gmail.com">Email</a></li>
+  <li><a href="https://www.linkedin.com/in/manishchander">LinkedIn</a></li>
+  <li><a href="resume.pdf">Resume</a></li>
+</ul></div></footer>
 
 </body>
 </html>
