@@ -5,221 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manish Chander</title>
 <meta name="description" content="Manish Chander. Chemical engineering student at UT Austin building hardware for semiconductor packaging and thermal management.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --page: #efefef; --white: #ffffff; --ink: #212121; --muted: #5f5f5f; --line: #d6d6d6; --black: #000000;
-    --head: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-    --body: "Roboto", "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-  body { background: var(--page); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; }
-  a { color: inherit; }
-  a:focus-visible { outline: 3px solid #4a90d9; outline-offset: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #222; font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; }
+  a { color: #0645ad; }
+  img { max-width: 100%; height: auto; }
+  main { max-width: 860px; margin: 0 auto; padding: 0 20px 48px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: var(--black); color: var(--white); }
-  nav .wrap { max-width: none; display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; min-height: 64px; }
-  nav .name { font-family: var(--head); font-size: 20px; text-decoration: none; white-space: nowrap; }
-  nav ul { display: flex; gap: 28px; list-style: none; font-family: var(--head); font-size: 14px; }
-  nav ul a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
-  nav ul a:hover { border-bottom-color: var(--white); }
+  nav { max-width: 860px; margin: 0 auto; padding: 16px 20px; }
+  nav a { margin-right: 20px; }
 
-  .banner {
-    min-height: 460px; display: grid; place-items: center; text-align: center; padding: 72px 24px; color: var(--white);
-    background: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), #222 url("img/banner.jpg") center 45% / cover;
-  }
-  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.2; text-wrap: balance; }
-  h1 { font-size: clamp(36px, 5.6vw, 66px); line-height: 1.12; max-width: 17ch; }
+  .banner { display: block; width: 100%; height: 300px; object-fit: cover; object-position: left bottom; }
+  .caption { font-size: 14px; color: #555; margin: 6px 0 0; }
 
-  .intro { padding: 64px 0 72px; text-align: center; }
-  .headshot { display: block; width: 280px; height: auto; margin: 0 auto 32px; }
-  .tag { font-family: var(--head); font-size: 15px; font-weight: 600; margin-bottom: 12px; }
-  .lede { font-size: 20px; max-width: 60ch; margin: 0 auto; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-  .btn { background: var(--white); color: var(--ink); border: 1px solid var(--line); padding: 11px 22px; font-family: var(--head); font-size: 15px; font-weight: 600; text-decoration: none; }
-  .btn:hover { background: var(--black); border-color: var(--black); color: var(--white); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
-  .stats b { display: block; font-family: var(--head); font-size: 16px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
-  .stats span { display: block; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 32px 0 12px; }
+  h2 { font-size: 26px; line-height: 1.3; margin: 48px 0 16px; padding-bottom: 6px; border-bottom: 1px solid #ccc; }
+  h3 { font-size: 20px; line-height: 1.3; margin: 28px 0 4px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .date { color: #555; }
 
-  section { padding: 72px 0; }
-  section:nth-of-type(odd) { background: var(--white); }
-  h2 { font-size: clamp(30px, 4vw, 42px); text-align: center; margin-bottom: 48px; }
-  h3 { font-size: 25px; margin-bottom: 14px; }
-  .meta { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .headshot { float: right; width: 220px; margin: 32px 0 20px 32px; }
+  .btn { display: inline-block; background: #fff; border: 1px solid #999; color: #222; padding: 7px 16px; margin: 0 6px 8px 0; text-decoration: none; }
+  .btn:hover { background: #eee; }
 
-  .project { display: grid; grid-template-columns: 0.8fr 1fr; gap: 44px; align-items: start; }
-  .project + .project, .gallery + .project { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
-  .project p { margin-bottom: 14px; }
-  .project .meta { margin-bottom: 8px; }
-  .media img { display: block; width: 100%; height: auto; }
-  .media-stack { display: grid; gap: 24px; }
-  .project dl { margin-top: 20px; }
-  .project dt { font-family: var(--head); font-size: 15px; font-weight: 600; }
-  .project dd { margin-bottom: 14px; }
-  .chips { font-size: 14px; color: var(--muted); }
-  .chip + .chip::before { content: ", "; }
-  figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); padding-top: 8px; }
-  figcaption b { display: block; font-family: var(--head); font-weight: 600; color: var(--ink); }
-  .gallery-head { font-family: var(--head); font-size: 20px; font-weight: 600; line-height: 1.3; margin: 56px 0 20px; text-align: center; }
-  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-  .gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #111; }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; color: #555; margin-top: 4px; }
+  .side { float: right; width: 300px; margin: 6px 0 20px 28px; }
+  .photos { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin: 20px 0; }
+  .photos img { display: block; width: 100%; }
+  .logo { float: right; width: 110px; margin: 0 0 12px 24px; }
+  h2 { clear: both; }
 
-  .lead-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
-  .org-logo { display: block; width: 128px; height: 128px; margin-bottom: 20px; }
-  .lead-card h3 { margin-bottom: 6px; }
-  .lead-card ul { padding-left: 20px; }
-  .lead-card li { padding: 6px 0; }
-  .small-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
-  .card h3 { font-size: 20px; }
-
-  footer { background: var(--black); color: var(--white); text-align: center; padding: 48px 0; }
-  footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-family: var(--head); font-size: 16px; }
-  footer a { text-underline-offset: 4px; }
-
-  @media (max-width: 760px) {
-    html { scroll-padding-top: 100px; }
-    nav .wrap { flex-direction: column; justify-content: center; padding: 12px 16px; }
-    nav ul { gap: 18px; font-size: 13px; }
-    .banner { min-height: 340px; padding: 56px 20px; }
-    .intro { padding: 48px 0; }
-    .headshot { width: 220px; }
-    .lede { font-size: 18px; }
-    section { padding: 56px 0; }
-    .stats, .project, .gallery, .lead-card, .small-grid { grid-template-columns: 1fr; }
-    .stats { gap: 24px; }
-    .project, .lead-card, .small-grid { gap: 28px; }
+  @media (max-width: 640px) {
+    .banner { height: 180px; }
+    .headshot { float: none; display: block; width: 180px; margin: 24px 0 0; }
+    h1 { margin-top: 20px; font-size: 30px; }
+    .side { float: none; width: 100%; margin: 12px 0 20px; }
+    .photos { grid-template-columns: 1fr; }
+    .logo { width: 80px; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="wrap">
-    <a class="name" href="#top">Manish Chander</a>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#training">Training</a></li>
-      <li><a href="resume.pdf">Resume</a></li>
-    </ul>
-  </div>
+  <a href="#projects">Projects</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#training">Training</a>
+  <a href="resume.pdf">Resume</a>
 </nav>
 
-<header class="banner" id="top">
-  <h1>I build hardware for chip packaging and cooling.</h1>
-</header>
+<img class="banner" src="img/chip.jpg" alt="Layout of the CHRONOS chip" width="2000" height="816">
 
-<div class="intro">
-  <div class="wrap">
-    <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
-    <p class="tag">Chemical Engineering · UT Austin · Class of 2029</p>
-    <p class="lede">Chemical engineering student with a minor in Semiconductor Science and Engineering. I'm looking for Summer 2027 internships in semiconductor packaging, process engineering, and thermal hardware.</p>
-    <div class="links">
-      <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
-      <a class="btn" href="resume.pdf">Resume</a>
-    </div>
-    <div class="stats">
-      <div><b>Nanoscale Design &amp; Manufacturing Lab</b><span>Researcher in additive manufacturing of microelectronics</span></div>
-      <div><b>Texas Materials Scientists &amp; Engineers</b><span>Professional Development Chair</span></div>
-      <div><b>B.S. ChemE, Minor in Semiconductor Sci. &amp; Eng.</b><span>Heterogeneous Integration Track · GPA 3.9/4.0</span></div>
-    </div>
+<main>
+  <p class="caption">Layout of CHRONOS, a chip I'm designing with five teammates for Tiny Tapeout.</p>
+
+  <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
+  <h1>Manish Chander</h1>
+  <p>I build hardware for chip packaging and cooling.</p>
+  <p>I'm a chemical engineering student at UT Austin (class of 2029) with a minor in Semiconductor Science and Engineering. I'm looking for Summer 2027 internships in semiconductor packaging, process engineering, and thermal hardware.</p>
+  <ul>
+    <li>Nanoscale Design &amp; Manufacturing Lab: Researcher in additive manufacturing of microelectronics</li>
+    <li>Texas Materials Scientists &amp; Engineers: Professional Development Chair</li>
+    <li>B.S. ChemE, Minor in Semiconductor Sci. &amp; Eng. (Heterogeneous Integration Track), GPA 3.9/4.0</li>
+  </ul>
+  <p>
+    <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
+    <a class="btn" href="resume.pdf">Resume</a>
+  </p>
+
+  <h2 id="projects">Projects</h2>
+
+  <img class="side" src="img/dlp-printer.jpg?v=3" alt="Optical engine and motion stages of the custom DLP printer" width="1050" height="1400">
+  <h3>Custom DLP printer for printing chip interconnects</h3>
+  <p class="date">Nanoscale Design &amp; Manufacturing Lab, Jan 2026 to present</p>
+  <p>Advanced packaging needs fine metal wiring (redistribution layers) between chips. I'm building a digital light processing printer from scratch to print those structures with conductive resins.</p>
+  <ul>
+    <li>Designed the printer in SolidWorks, machined parts in-house, measured flatness with a CMM, and wrote tip/tilt correction code to level the build platform.</li>
+    <li>Worked on silver/acrylate photopolymer resins for printing interconnects.</li>
+    <li>Modeled the light-curing chemistry and trained a PyTorch model that predicts print resolution from exposure dose, development time, and composition, then used it to find recipes with fewer defects.</li>
+  </ul>
+  <div class="photos">
+    <figure><img src="img/dlp-lines.jpg?v=2" alt="Printed lines and gaps"><figcaption>Printed lines and gaps at the 10 µm scale</figcaption></figure>
+    <figure><img src="img/dlp-profile.jpg" alt="Height map of a printed pad and trace"><figcaption>Height map of a printed pad and trace</figcaption></figure>
+    <figure><img src="img/dlp-annealed.jpg?v=2" alt="Printed circuit pattern"><figcaption>Circuit pattern after silver curing and annealing</figcaption></figure>
+    <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Printed Longhorn logo"><figcaption>Longhorn logo printed at sub-millimeter scale</figcaption></figure>
   </div>
-</div>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-    <article class="project">
-      <figure class="media"><img src="img/dlp-printer.jpg?v=3" alt="Optical engine and motion stages of the custom DLP printer"></figure>
-      <div>
-        <p class="meta">Jan 2026 to present · Nanoscale Design &amp; Manufacturing Lab</p>
-        <h3>Custom DLP printer for printing chip interconnects</h3>
-        <p>Advanced packaging needs fine metal wiring (redistribution layers) between chips. I'm building a digital light processing printer from scratch to print those structures with conductive resins.</p>
-        <dl>
-          <dt>Built</dt><dd>Designed the printer in SolidWorks, machined parts in-house, measured flatness with a CMM, and wrote tip/tilt correction code to level the build platform.</dd>
-          <dt>Materials</dt><dd>Worked on silver/acrylate photopolymer resins for printing interconnects.</dd>
-          <dt>Modeling</dt><dd>Modeled the light-curing chemistry and trained a PyTorch model that predicts print resolution from exposure dose, development time, and composition, then used it to find recipes with fewer defects.</dd>
-        </dl>
-        <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Machining</span><span class="chip">CMM metrology</span><span class="chip">Python / PyTorch</span></div>
-      </div>
-    </article>
-    <p class="meta gallery-head">Printed results</p>
-    <div class="gallery">
-      <figure><img src="img/dlp-lines.jpg?v=2" alt="Printed lines and gaps at the 10 µm scale" loading="lazy"><figcaption><b>Fine lines</b> Printed lines and gaps at the 10 µm scale</figcaption></figure>
-      <figure><img src="img/dlp-profile.jpg" alt="Height map of a printed pad and trace" loading="lazy"><figcaption><b>3D surface scan</b> Height map of a printed pad and trace</figcaption></figure>
-      <figure><img src="img/dlp-annealed.jpg?v=2" alt="Circuit pattern after silver curing and annealing" loading="lazy"><figcaption><b>Printed circuit</b> Circuit pattern after silver curing and annealing</figcaption></figure>
-      <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Longhorn logo printed at sub-millimeter scale" loading="lazy"><figcaption><b>Fine features</b> Longhorn logo printed at sub-millimeter scale</figcaption></figure>
-    </div>
-
-    <article class="project">
-      <div class="media-stack">
-        <figure class="media natural"><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype: Peltier modules on the lid of an insulated liquid reservoir" loading="lazy"><figcaption>The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
-        <figure class="media natural"><img src="img/templates-concept.jpg" alt="A student's hand-drawn concept for Templates, plates that keep food hot or cold" loading="lazy"><figcaption>The original concept, drawn by a K-8 student</figcaption></figure>
-      </div>
-      <div>
-        <p class="meta">Sep 2025 to present · TMSE · UT Girl Day</p>
-        <h3>Templates: turning a kid's invention into a real hot/cold plate</h3>
-        <p>Women in STEM runs a competition where K-8 girls across Texas invent contraptions on paper. Our TMSE team takes those designs, builds working versions, and showcases them at UT Girl Day.</p>
-        <p>One student drew "Templates," plates that keep your food either hot or cold. I was the thermal hardware engineer turning that drawing into a working device.</p>
-        <dl>
-          <dt>Built</dt><dd>Two plates driven by independent Peltier modules, separated by an insulating barrier, so one side runs hot while the other runs cold.</dd>
-          <dt>Cooling</dt><dd>Added heat sinks and a recirculating liquid-cooling loop to pull heat away faster and keep temperature even across each plate.</dd>
-          <dt>Result</dt><dd>Stable, well-separated hot and cold zones on one platform.</dd>
-        </dl>
-        <div class="chips"><span class="chip">Thermal design</span><span class="chip">Peltier control</span><span class="chip">Liquid cooling</span></div>
-      </div>
-    </article>
+  <h3>Templates: turning a kid's invention into a real hot/cold plate</h3>
+  <p class="date">TMSE, UT Girl Day, Sep 2025 to present</p>
+  <p>Women in STEM runs a competition where K-8 girls across Texas invent contraptions on paper. Our TMSE team takes those designs, builds working versions, and showcases them at UT Girl Day.</p>
+  <p>One student drew "Templates," plates that keep your food either hot or cold. I was the thermal hardware engineer turning that drawing into a working device.</p>
+  <ul>
+    <li>Two plates driven by independent Peltier modules, separated by an insulating barrier, so one side runs hot while the other runs cold.</li>
+    <li>Added heat sinks and a recirculating liquid-cooling loop to pull heat away faster and keep temperature even across each plate.</li>
+    <li>Stable, well-separated hot and cold zones on one platform.</li>
+  </ul>
+  <div class="photos">
+    <figure><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype on an insulated bucket"><figcaption>The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
+    <figure><img src="img/templates-concept.jpg" alt="Hand-drawn concept for Templates"><figcaption>The original concept, drawn by a K-8 student</figcaption></figure>
   </div>
-</section>
 
-<section id="leadership">
-  <div class="wrap">
-    <h2>Leadership</h2>
-    <div class="lead-card">
-      <div>
-        <img class="org-logo" src="img/tmse-logo.png" alt="Texas Materials Scientists and Engineers logo" width="96" height="96">
-        <p class="meta">Aug 2026 to present</p>
-        <h3>Professional Development Chair</h3>
-        <p class="org">Texas Materials Scientists &amp; Engineers (TMSE), UT Austin</p>
-      </div>
-      <ul>
-        <li>Run the org's professional development program for members.</li>
-        <li>Host hands-on CAD, FEA, and welding workshops, plus soft-skills sessions.</li>
-        <li>Building out career and networking resources that connect members with industry.</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <h2 id="leadership">Leadership</h2>
+  <img class="logo" src="img/tmse-logo.png" alt="Texas Materials Scientists and Engineers logo" width="320" height="320">
+  <h3>Professional Development Chair</h3>
+  <p class="date">Texas Materials Scientists &amp; Engineers (TMSE), Aug 2026 to present</p>
+  <ul>
+    <li>Run the org's professional development program for members.</li>
+    <li>Host hands-on CAD, FEA, and welding workshops, plus soft-skills sessions.</li>
+    <li>Building out career and networking resources that connect members with industry.</li>
+  </ul>
 
-<section id="training">
-  <div class="wrap">
-    <h2>Training &amp; coursework</h2>
-    <div class="small-grid">
-      <div class="card">
-        <p class="meta">Aug 2026 to May 2027</p>
-        <h3>U-STARS semiconductor manufacturing program</h3>
-        <p>Run by the Texas Institute of Electronics. Technical and hands-on cleanroom training covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
-      </div>
-      <div class="card">
-        <p class="meta">Spring 2027</p>
-        <h3>Upcoming coursework</h3>
-        <p>Advanced Packaging, Micro &amp; Nanofabrication, Thermal Management for Microelectronics, Transport Phenomena, and Applied Statistics.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact"><div class="wrap"><ul>
-  <li><a href="mailto:manish.n.chander@gmail.com">Email</a></li>
-  <li><a href="https://www.linkedin.com/in/manishchander">LinkedIn</a></li>
-  <li><a href="resume.pdf">Resume</a></li>
-</ul></div></footer>
+  <h2 id="training">Training and coursework</h2>
+  <h3>U-STARS semiconductor manufacturing program</h3>
+  <p class="date">Aug 2026 to May 2027</p>
+  <p>Run by the Texas Institute of Electronics. Technical and hands-on cleanroom training covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
+  <h3>Upcoming coursework</h3>
+  <p class="date">Spring 2027</p>
+  <p>Advanced Packaging, Micro &amp; Nanofabrication, Thermal Management for Microelectronics, Transport Phenomena, and Applied Statistics.</p>
+</main>
 
 </body>
 </html>
