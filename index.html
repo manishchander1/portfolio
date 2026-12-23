@@ -31,6 +31,8 @@
   .btn:hover { background: #eee; }
 
   figure { margin: 0; }
+  .wide { margin: 20px 0; }
+  .wide img { display: block; }
   figcaption { font-size: 14px; color: #555; margin-top: 4px; }
   .side { float: right; width: 300px; margin: 6px 0 20px 28px; }
   .photos { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin: 20px 0; }
@@ -60,7 +62,7 @@
 <img class="banner" src="img/chip.jpg" alt="Layout of the CHRONOS chip" width="2000" height="816">
 
 <main>
-  <p class="caption">Layout of CHRONOS, a chip I'm designing with five teammates for Tiny Tapeout.</p>
+  <p class="caption">Layout of <a href="#chronos">CHRONOS</a>, a chip I'm designing with five teammates for Tiny Tapeout.</p>
 
   <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
   <h1>Manish Chander</h1>
@@ -94,6 +96,19 @@
     <figure><img src="img/dlp-annealed.jpg?v=2" alt="Printed circuit pattern"><figcaption>Circuit pattern after silver curing and annealing</figcaption></figure>
     <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Printed Longhorn logo"><figcaption>Longhorn logo printed at sub-millimeter scale</figcaption></figure>
   </div>
+
+  <h3 id="chronos">CHRONOS: a reprogrammable protocol emulator chip</h3>
+  <p class="date">Jane Street x Tiny Tapeout competition, team of six, Dec 2026 to present</p>
+  <p>Devices talk to each other over protocols like UART, SPI and I2C, and each one usually needs its own circuit. CHRONOS is a custom 130 nm chip that learns them instead. A host computer loads small programs into it, and those programs decide how its pins behave.</p>
+  <p>Four small bit-engines control the wires with exact timing, while a 16-bit processor handles the messages. In simulation it runs UART, SPI and I2C programs. The design is still in development and hasn't been manufactured.</p>
+  <figure class="wide"><a href="img/chronos-layout-full.jpg"><img src="img/chronos-layout.jpg" alt="Labeled layout of the CHRONOS chip showing four bit-engines, their program stores, a byte-engine, CRC units and SRAM." width="1720" height="822"></a><figcaption>CHRONOS chip layout, drawn from the design files in false color. Block outlines are approximate. Click for full size.</figcaption></figure>
+  <p>What I did:</p>
+  <ul>
+    <li>Chose the dual-plane architecture, which keeps the exact timing of bits on the wire separate from handling whole messages.</li>
+    <li>Following the team's direction, made the final call to store programs in latches instead of flip-flops. That cut cell area by about 14% and estimated power from 24 mW to 15 mW.</li>
+    <li>Applied the hardening changes and ran the chip builds. The v0.1 layout (1.72 x 0.71 mm) meets timing at 60 MHz and passes layout-versus-schematic and Tiny Tapeout's precheck.</li>
+  </ul>
+  <p>Built with AI-assisted RTL and physical design. <a href="https://lucasew0.github.io/ttihp-js-asic/">3D chip viewer</a> | <a href="https://github.com/lucasew0/ttihp-js-asic/tree/v0.1-baseline">Code on GitHub</a></p>
 
   <h3>Templates: turning a kid's invention into a real hot/cold plate</h3>
   <p class="date">TMSE, UT Girl Day, Sep 2025 to present</p>
