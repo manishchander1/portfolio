@@ -101,12 +101,12 @@
   <p class="date">Jane Street x Tiny Tapeout competition, team of six, Dec 2026 to present</p>
   <p>Devices talk to each other over protocols like UART, SPI and I2C, and each one usually needs its own circuit. CHRONOS is a custom 130 nm chip that learns them instead. A host computer loads small programs into it, and those programs decide how its pins behave.</p>
   <p>Four small bit-engines control the wires with exact timing, while a 16-bit processor handles the messages. In simulation it runs UART, SPI and I2C programs. The design is still in development and hasn't been manufactured.</p>
-  <figure class="wide"><a href="img/chronos-layout-full.jpg"><img src="img/chronos-layout.jpg" alt="Labeled layout of the CHRONOS chip showing four bit-engines, their program stores, a byte-engine, CRC units and SRAM." width="1720" height="822"></a><figcaption>CHRONOS chip layout, drawn from the design files in false color. Block outlines are approximate. Click for full size.</figcaption></figure>
+  <figure class="wide"><a href="img/chronos-layout-full.jpg"><img src="img/chronos-layout.jpg" alt="Labeled layout of the CHRONOS chip showing four bit-engines, their program stores, a byte-engine, CRC units and SRAM." width="1720" height="822"></a><figcaption>CHRONOS v0.1 chip layout, drawn from the design files in false color. Block outlines are approximate. Click for full size.</figcaption></figure>
   <p>What I did:</p>
   <ul>
     <li>Chose the dual-plane architecture, which keeps the exact timing of bits on the wire separate from handling whole messages.</li>
-    <li>Following the team's direction, made the final call to store programs in latches instead of flip-flops. That cut cell area by about 14% and estimated power from 24 mW to 15 mW.</li>
-    <li>Applied the hardening changes and ran the chip builds. The v0.1 layout (1.72 x 0.71 mm) meets timing at 60 MHz and passes layout-versus-schematic and Tiny Tapeout's precheck.</li>
+    <li>Following the team's direction, made the final call to store programs in latches instead of flip-flops. In v0.1, that cut cell area by about 14% and estimated power from 24 mW to 15 mW.</li>
+    <li>Applied the hardening changes and ran the chip builds. The latest build targets 60 MHz and passes Tiny Tapeout's precheck and all 7 gate-level tests. Timing analysis shows 75.6 MHz at the worst-case slow corner. The v0.1 layout is 1.72 x 0.71 mm and passed layout-versus-schematic.</li>
   </ul>
   <p>Built with AI-assisted RTL and physical design. <a href="https://lucasew0.github.io/ttihp-js-asic/">3D chip viewer</a> | <a href="https://github.com/lucasew0/ttihp-js-asic/tree/v0.1-baseline">Code on GitHub</a></p>
 
