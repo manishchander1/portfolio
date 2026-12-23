@@ -56,7 +56,7 @@
   <a href="#projects">Projects</a>
   <a href="#leadership">Leadership</a>
   <a href="#training">Training</a>
-  <a href="resume.pdf">Resume</a>
+  <a href="resume.pdf?v=2">Resume</a>
 </nav>
 
 <img class="banner" src="img/chip.jpg" alt="Layout of the CHRONOS chip" width="2000" height="816">
@@ -76,7 +76,7 @@
   <p>
     <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
     <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
-    <a class="btn" href="resume.pdf">Resume</a>
+    <a class="btn" href="resume.pdf?v=2">Resume</a>
   </p>
 
   <h2 id="projects">Projects</h2>
@@ -86,7 +86,7 @@
   <p class="date">Nanoscale Design &amp; Manufacturing Lab, Jan 2026 to present</p>
   <p>Advanced packaging needs fine metal wiring (redistribution layers) between chips. I'm building a digital light processing printer from scratch to print those structures with conductive resins.</p>
   <ul>
-    <li>Designed the printer in SolidWorks, machined parts in-house, measured flatness with a CMM, and wrote tip/tilt correction code to level the build platform.</li>
+    <li>Designed the printer in SolidWorks, machined parts in-house, and measured flatness with a CMM. Now prototyping Python code to correct the build plate's tip/tilt.</li>
     <li>Worked on silver/acrylate photopolymer resins for printing interconnects.</li>
     <li>Modeled the light-curing chemistry and trained a PyTorch model that predicts print resolution from exposure dose, development time, and composition, then used it to find recipes with fewer defects.</li>
   </ul>
@@ -115,9 +115,9 @@
   <p>Women in STEM runs a competition where K-8 girls across Texas invent contraptions on paper. Our TMSE team takes those designs, builds working versions, and showcases them at UT Girl Day.</p>
   <p>One student drew "Templates," plates that keep your food either hot or cold. I was the thermal hardware engineer turning that drawing into a working device.</p>
   <ul>
-    <li>Two plates driven by independent Peltier modules, separated by an insulating barrier, so one side runs hot while the other runs cold.</li>
-    <li>Added heat sinks and a recirculating liquid-cooling loop to pull heat away faster and keep temperature even across each plate.</li>
-    <li>Stable, well-separated hot and cold zones on one platform.</li>
+    <li>Built one plate with stacked Peltier modules that switches between hot and cold by reversing the current.</li>
+    <li>Replaced air cooling with a liquid-cooling loop and heat sinks, which lowered the minimum plate temperature by 20 °C.</li>
+    <li>The plate reached 6 °C at its coldest and 93 °C at its hottest.</li>
   </ul>
   <div class="photos">
     <figure><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype on an insulated bucket"><figcaption>The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
@@ -140,7 +140,7 @@
   <p>Run by the Texas Institute of Electronics. Technical and hands-on cleanroom training covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
   <h3>Upcoming coursework</h3>
   <p class="date">Spring 2027</p>
-  <p>Advanced Packaging, Micro &amp; Nanofabrication, Thermal Management for Microelectronics, Transport Phenomena, and Applied Statistics.</p>
+  <p>Planned: Advanced Packaging, IC Nanomanufacturing (with fab lab), and Transport Phenomena.</p>
 </main>
 
 </body>
