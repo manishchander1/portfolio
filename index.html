@@ -56,13 +56,13 @@
   <a href="#projects">Projects</a>
   <a href="#leadership">Leadership</a>
   <a href="#training">Training</a>
-  <a href="resume.pdf?v=4">Resume</a>
+  <a href="resume.pdf?v=5">Resume</a>
 </nav>
 
-<img class="banner" src="img/chip.jpg" alt="Layout of the CHRONOS chip" width="2000" height="816">
+<img class="banner" src="img/chip.jpg" alt="Layout of the BRAAVOS chip" width="2000" height="816">
 
 <main>
-  <p class="caption">Layout of <a href="#chronos">CHRONOS</a>, a chip I'm designing with two teammates for Tiny Tapeout.</p>
+  <p class="caption">Layout of <a href="#braavos">BRAAVOS</a>, a chip I'm designing with two teammates for Tiny Tapeout.</p>
 
   <img class="headshot" src="img/headshot.jpg?v=2" alt="Manish Chander" width="819" height="1024">
   <h1>Manish Chander</h1>
@@ -76,7 +76,7 @@
   <p>
     <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
     <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
-    <a class="btn" href="resume.pdf?v=4">Resume</a>
+    <a class="btn" href="resume.pdf?v=5">Resume</a>
   </p>
 
   <h2 id="projects">Projects</h2>
@@ -97,11 +97,11 @@
     <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Patterned Longhorn logo"><figcaption>Longhorn logo at sub-millimeter scale, patterned with a chrome photomask</figcaption></figure>
   </div>
 
-  <h3 id="chronos">CHRONOS: a reprogrammable protocol emulator chip</h3>
+  <h3 id="braavos">BRAAVOS: a reprogrammable protocol emulator chip</h3>
   <p class="date">Jane Street x Tiny Tapeout competition, team of three, Dec 2026 to present</p>
-  <p>Devices talk to each other over protocols like UART, SPI and I2C, and each one usually needs its own circuit. CHRONOS is a custom 130 nm chip that learns them instead. A host computer loads small programs into it, and those programs decide how its pins behave.</p>
+  <p>Devices talk to each other over protocols like UART, SPI and I2C, and each one usually needs its own circuit. BRAAVOS is a custom 130 nm chip that learns them instead. A host computer loads small programs into it, and those programs decide how its pins behave.</p>
   <p>Four small bit-engines control the wires with exact timing, while a 16-bit processor handles the messages. In simulation it runs UART, SPI and I2C programs. The design is still in development and hasn't been manufactured.</p>
-  <figure class="wide"><a href="img/chronos-layout-full.jpg"><img src="img/chronos-layout.jpg" alt="Labeled layout of the CHRONOS chip showing four bit-engines, their program stores, a byte-engine, CRC units and SRAM." width="1720" height="822"></a><figcaption>CHRONOS v0.1 chip layout, drawn from the design files in false color. Block outlines are approximate. Click for full size.</figcaption></figure>
+  <figure class="wide"><a href="img/braavos-layout-full.jpg"><img src="img/braavos-layout.jpg" alt="Labeled layout of the BRAAVOS chip showing four bit-engines, their program stores, a byte-engine, CRC units and SRAM." width="1720" height="822"></a><figcaption>BRAAVOS v0.1 chip layout, drawn from the design files in false color. Block outlines are approximate. Click for full size.</figcaption></figure>
   <p>What I did:</p>
   <ul>
     <li>Chose the dual-plane architecture, which keeps the exact timing of bits on the wire separate from handling whole messages.</li>
