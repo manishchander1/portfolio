@@ -56,7 +56,7 @@
   <a href="#projects">Projects</a>
   <a href="#leadership">Leadership</a>
   <a href="#training">Training</a>
-  <a href="resume.pdf?v=6">Resume</a>
+  <a href="resume.pdf?v=7">Resume</a>
 </nav>
 
 <img class="banner" src="img/chip.jpg" alt="Layout of the BRAAVOS chip" width="2000" height="816">
@@ -76,7 +76,7 @@
   <p>
     <a class="btn" href="mailto:manish.n.chander@gmail.com">Email</a>
     <a class="btn" href="https://www.linkedin.com/in/manishchander">LinkedIn</a>
-    <a class="btn" href="resume.pdf?v=6">Resume</a>
+    <a class="btn" href="resume.pdf?v=7">Resume</a>
   </p>
 
   <h2 id="projects">Projects</h2>
@@ -86,12 +86,13 @@
   <p class="date">Nanoscale Design &amp; Manufacturing Lab, Jan 2026 to present</p>
   <p>Advanced packaging needs fine metal wiring (redistribution layers) between chips. I'm building a digital light processing printer from scratch to print those structures with conductive resins.</p>
   <ul>
-    <li>Designed the printer in SolidWorks, machined parts in-house, and measured flatness with a CMM. Now prototyping Python code to correct the build plate's tip/tilt.</li>
-    <li>Worked on silver/acrylate photopolymer resins for printing interconnects.</li>
-    <li>Built a PyTorch simulation of light scattering, oxygen inhibition, and curing, then used gradient descent to find the light pattern that makes the cured shape match the design.</li>
+    <li>Designed the printer in SolidWorks, machined parts in-house, and measured the build plate's flatness at about 35 µm with a CMM.</li>
+    <li>Wrote Python height-mapping and plane-fit code that levels the build plate, cutting tip/tilt from about 120 µm to about 15 µm.</li>
+    <li>Formulated 3 silver/acrylate resins for interconnects. With a chrome photomask, they resolve lines of about 17 µm and gaps of about 11 µm.</li>
+    <li>Built a PyTorch simulation of light scattering, oxygen inhibition, and curing, then used gradient descent to find the light pattern that makes the cured shape match the design. Prints match the target by about 90%.</li>
   </ul>
   <div class="photos">
-    <figure><img src="img/dlp-lines.jpg?v=2" alt="Patterned lines and gaps"><figcaption>Lines and gaps at the 10 µm scale, patterned with a chrome photomask</figcaption></figure>
+    <figure><img src="img/dlp-lines.jpg?v=2" alt="Patterned lines and gaps"><figcaption>Lines of about 17 µm and gaps of about 11 µm, patterned with a chrome photomask</figcaption></figure>
     <figure><img src="img/dlp-profile.jpg" alt="Height map of a printed pad and trace"><figcaption>Height map of a printed pad and trace</figcaption></figure>
     <figure><img src="img/dlp-annealed.jpg?v=2" alt="Printed circuit pattern"><figcaption>Circuit pattern after silver curing and annealing</figcaption></figure>
     <figure><img src="img/dlp-longhorn.jpg?v=2" alt="Patterned Longhorn logo"><figcaption>Longhorn logo at sub-millimeter scale, patterned with a chrome photomask</figcaption></figure>
@@ -115,9 +116,9 @@
   <p>Women in STEM runs a competition where K-8 girls across Texas invent contraptions on paper. Our TMSE team takes those designs, builds working versions, and showcases them at UT Girl Day.</p>
   <p>One student drew "Templates," plates that keep your food either hot or cold. I was the thermal hardware engineer turning that drawing into a working device.</p>
   <ul>
-    <li>Built one plate with stacked Peltier modules that switches between hot and cold by reversing the current.</li>
-    <li>Replaced air cooling with a liquid-cooling loop and heat sinks, which lowered the minimum plate temperature by 20 °C.</li>
-    <li>The plate reached 6 °C at its coldest and 93 °C at its hottest.</li>
+    <li>Built one plate with stacked Peltier modules that switches between hot and cold by reversing the current. It goes from 6 °C to 93 °C in about 8 minutes and stays even within ±1.5 °C.</li>
+    <li>Replaced air cooling with a liquid-cooling loop and heat sinks, which lowered the minimum plate temperature by 20 °C. The loop removes about 175 W, with a thermal resistance of about 0.15 °C/W.</li>
+    <li>Modeled the plate in ANSYS and checked it against measured temperatures. The two agree within about 10%.</li>
   </ul>
   <div class="photos">
     <figure><img src="img/thermal-platform.jpg?v=2" alt="Hot/cold plate prototype on an insulated bucket"><figcaption>The build: Peltier plates on top, liquid-cooled reservoir below</figcaption></figure>
@@ -130,14 +131,14 @@
   <p class="date">Texas Materials Scientists &amp; Engineers (TMSE), Aug 2026 to present</p>
   <ul>
     <li>Run the org's professional development program for members.</li>
-    <li>Host hands-on CAD, FEA, and welding workshops, plus soft-skills sessions.</li>
+    <li>Led 10 CAD, JMP, welding, and soft-skills workshops in one semester, with about 20 to 30 people at each.</li>
     <li>Building out career and networking resources that connect members with industry.</li>
   </ul>
 
   <h2 id="training">Training and coursework</h2>
   <h3>U-STARS semiconductor manufacturing program</h3>
   <p class="date">Aug 2026 to May 2027</p>
-  <p>Run by the Texas Institute of Electronics. Technical and hands-on cleanroom training covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
+  <p>Run by the Texas Institute of Electronics. About 60 hours of technical and hands-on cleanroom training on 4 tools, covering the CMOS process flow (oxidation, ion implantation, lithography, etch, CMP, metallization), vacuum and gas delivery, plasma processing, and statistical process control.</p>
   <h3>Spring coursework</h3>
   <p class="date">Spring 2027</p>
   <p>Advanced Packaging, IC Nanomanufacturing (with fab lab), and Transport Phenomena.</p>
